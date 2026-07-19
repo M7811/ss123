@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع إدارة الامتحانات والتشجيل</title>
+    <!-- استدعاء ملف الـ CSS الخارجي -->
+    <link rel="stylesheet" href="indx.css">
+</head>
+<body>
+
+    <!-- شريط التنقل الجانبي -->
+    <div class="sidebar">
+        <h2>نظام الامتحانات</h2>
+        <button class="nav-btn active" onclick="switchScreen('attendance-screen', this)">1. شاشة تسجيل الحضور</button>
+        <button class="nav-btn" onclick="switchScreen('admin-screen', this)">2. شاشة مدير النظام</button>
+        <button class="nav-btn" onclick="switchScreen('batch-screen', this)">3. شاشة مدير الدفعة</button>
+    </div>
+
+    <!-- المنطقة الرئيسية لعرض الشاشات -->
+    <div class="main-content">
+        <h1 class="header-title" id="main-title">مشروع إدارة الامتحانات</h1>
+
+        <!-- 1. شاشة تسجيل حضور الطلاب -->
+        <div id="attendance-screen" class="screen-section active-screen">
+            <h3>تسجيل حضور حضور الطلاب للامتحان</h3>
+            <form onsubmit="event.preventDefault(); alert('تم تسجيل الحضور بنجاح!');">
+                <div class="form-group">
+                    <label for="student-id">الرقم الجامعي / رقم القيد:</label>
+                    <input type="text" id="student-id" placeholder="أدخل الرقم الجامعي هنا..." required>
+                </div>
+                <div class="form-group">
+                    <label for="student-name">اسم الطالب ثلاثي:</label>
+                    <input type="text" id="student-name" placeholder="أدخل اسم الطالب..." required>
+                </div>
+                <div class="form-group">
+                    <label for="exam-select">اختر المادة / الامتحان:</label>
+                    <select id="exam-select">
+                        <option>برمجة الويب (HTML/CSS)</option>
+                        <option>قواعد البيانات</option>
+                        <option>هندسة البرمجيات</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">تسجيل الحضور الفوري</button>
+            </form>
+        </div>
+
+        <!-- 2. شاشة مدير النظام -->
+        <div id="admin-screen" class="screen-section">
+            <h3>لوحة تحكم مدير النظام (Admin Panel)</h3>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>إجمالي الامتحانات الفعالة</h4>
+                    <p>5 امتحانات</p>
+                </div>
+                <div class="stat-card">
+                    <h4>المستخدمين النشطين</h4>
+                    <p>12 مشرف</p>
+                </div>
+                <div class="stat-card" style="border-right-color: #e67e22;">
+                    <h4>حالة السيرفر</h4>
+                    <p>مستقر 100%</p>
+                </div>
+            </div>
+
+            <h4 style="margin-top: 20px; margin-bottom: 10px;">إضافة مادة/امتحان جديد للنظام</h4>
+            <form onsubmit="event.preventDefault(); alert('تمت إضافة الامتحان للنظام!');">
+                <div class="form-group">
+                    <label>اسم الامتحان الجديد:</label>
+                    <input type="text" placeholder="مثال: ذكاء اصطناعي..." required>
+                </div>
+                <div class="form-group">
+                    <label>تاريخ ووقت الامتحان:</label>
+                    <input type="datetime-local" required>
+                </div>
+                <button type="submit" class="btn-submit" style="background-color: #3498db;">تفعيل الامتحان في النظام</button>
+            </form>
+        </div>
+
+        <!-- 3. شاشة مدير الدفعة -->
+        <div id="batch-screen" class="screen-section">
+            <h3>لوحة تحكم مدير الدفعة (Batch Manager)</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">متابعة كشوفات الطلاب المسجلين وحالة حضورهم الفورية في الامتحانات الحالية.</p>
